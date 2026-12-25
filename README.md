@@ -2,6 +2,8 @@
 
 **Behavioral analytics and next-move prediction through an interactive Rock–Paper–Scissors game.**
 
+**[Live demo](https://patternplay-arcade.vercel.app/)**
+
 PatternPlay is a data science and applied machine learning portfolio project that turns a simple game into an experiment in human behavior. An adaptive opponent observes a player's previous moves and outcomes, estimates the probability of their next move, and selects a counter-move. The analytics dashboard makes that process interpretable.
 
 ## Problem statement
