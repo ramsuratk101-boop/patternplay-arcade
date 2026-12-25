@@ -82,7 +82,7 @@ public/audio/                Bundled optional audio
 
 ## Author and credits
 
-Portfolio project by Ramsuratkumar S (GitHub: ramsuratkumar-s), built with AI-assisted development using Lovable and ChatGPT.
+Portfolio project by Ramsuratkumar S (GitHub: ramsuratkumar-s), built with AI-assisted development.
 
 - **Background music:** `public/audio/patternplay-match-music.ogg` is "menumusicloop-tiggo.ogg" by qubodup, released under CC0 (public domain) on [OpenGameArt](https://opengameart.org/) (search "menumusicloop tiggo"). Bundled locally. 
 - **Sound effects:** synthesized in the browser with Web Audio. Music, sound effects and haptics are disabled by default and their settings are stored locally.
