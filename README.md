@@ -59,7 +59,7 @@ The 33.3% line is the expected AI win rate against an independent uniform random
 Requires Node.js 22 and Bun (recommended for the committed dependency lockfile).
 
 ```bash
-git clone https://github.com/ramsuratk101-boop/patternplay-arcade.git
+git clone https://github.com/ramsuratkumar-s/patternplay-arcade.git
 cd patternplay-arcade
 bun install --frozen-lockfile
 bun run test
@@ -82,7 +82,7 @@ public/audio/                Bundled optional audio
 
 ## Author and credits
 
-Portfolio project by Ramsuratkumar S (GitHub: ramsuratk101-boop), built with AI-assisted development using Lovable and ChatGPT.
+Portfolio project by Ramsuratkumar S (GitHub: ramsuratkumar-s), built with AI-assisted development using Lovable and ChatGPT.
 
 - **Background music:** `public/audio/patternplay-match-music.ogg` is "menumusicloop-tiggo.ogg" by qubodup, released under CC0 (public domain) on [OpenGameArt](https://opengameart.org/) (search "menumusicloop tiggo"). Bundled locally. 
 - **Sound effects:** synthesized in the browser with Web Audio. Music, sound effects and haptics are disabled by default and their settings are stored locally.
