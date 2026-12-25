@@ -1,0 +1,26 @@
+import { ArrowDownToLine, ArrowRight, Grid3X3, History, Lightbulb } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useMatch } from './match-context';
+import { OpponentBrain } from './opponent-brain';
+import { StrategySelector } from './strategy-selector';
+import { WinRateChart } from './win-rate-chart';
+import { afterOutcome, moves, stats, toCsv, transitions } from '@/lib/game';
+import { matchTakeaway } from '@/lib/insight';
+
+export function BehavioralAnalytics() {
+  const { history } = useMatch();
+  const matrix = transitions(history);
+  const score = stats(history);
+  const takeaway = matchTakeaway(history);
+  function download() {
+    const blob = new Blob([toCsv(history)], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'patternplay-match.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  return <div className="analytics-view"><div className="analytics-summary"><span><strong>{history.length}</strong> rounds played</span><span><strong className="text-player">{score.wins}</strong> your wins</span><span><strong className="text-opponent">{score.losses}</strong> AI wins</span><span><strong>{score.ties}</strong> ties</span><span className="analytics-local">THIS MATCH ONLY</span></div>
+    <section className="match-takeaway" aria-label="Match takeaway"><Lightbulb size={16} /><div><h2>Match takeaway</h2><p>{takeaway.message}</p></div><span className="takeaway-sample">{takeaway.sample}</span></section>
+    <section className="model-group" aria-label="Opponent model"><div className="model-bar"><StrategySelector /><p className="model-note">Switching the model changes the opponent for your next round. Your match and its history stay intact.</p></div><div className="secondary-grid"><WinRateChart /><OpponentBrain /></div></section>
+    <div className="analytics-grid"><section className="heatmap-panel"><div className="section-heading"><h2><Grid3X3 size={16} />Move transitions</h2><span className="heading-note">{Math.max(0, history.length - 1)} OBSERVATIONS</span></div><div className="heatmap-content"><div className="eyebrow heatmap-caption">PREVIOUS MOVE <ArrowRight size={12} /> NEXT MOVE</div><div className="heatmap"><span />{moves.map(m => <span key={m} className="heatmap-label">{m}</span>)}{moves.map((move, row) => { const values = matrix[row] ?? []; const total = values.reduce((sum, n) => sum + n, 0); return <div className="heatmap-row" key={move}><span className="heatmap-label">{move}</span>{moves.map((next, col) => { const value = values[col] ?? 0; const rate = total ? value / total : 0; return <div className={`heat-cell intensity-${rate === 0 ? 0 : rate < 0.34 ? 1 : rate < 0.67 ? 2 : 3}`} key={next} aria-label={`${move} to ${next}: ${value} transitions, ${(rate * 100).toFixed(0)} percent`}><strong>{total ? `${(rate * 100).toFixed(0)}%` : '—'}</strong><small>{value} {value === 1 ? 'transition' : 'transitions'}</small></div>; })}</div>; })}</div><div className="heatmap-legend"><span>Less frequent</span><i className="intensity-0" /><i className="intensity-1" /><i className="intensity-2" /><i className="intensity-3" /><span>More frequent</span></div></div></section>
+      <section className="behavior-panel"><div className="section-heading"><h2>Win, lose… repeat?</h2><span className="small-badge">BEHAVIOR</span></div>{(['win', 'loss'] as const).map(result => { const insight = afterOutcome(history, result); return <div className="behavior-insight" key={result}><div className="eyebrow">AFTER A {result === 'win' ? 'WIN' : 'LOSS'}</div><h3>{insight.count ? `${Math.round(insight.stayed / insight.count * 100)}% stay with the same move` : 'Not enough history yet.'}</h3><div className="behavior-track"><div style={{ width: `${insight.count ? insight.stayed / insight.count * 100 : 0}%` }} /></div><p>{insight.count ? `${insight.stayed} stayed · ${insight.shifted} shifted · ${insight.count} observations` : `Play a round after a ${result} to reveal a pattern.`}</p></div>; })}<div className="brain-note">Small samples show tendencies, not certainties.</div></section></div>
+    <section className="round-log"><div className="section-heading"><h2><History size={17} />Round log <span className="heading-note">{history.length} ROUNDS</span></h2><Button variant="secondary" size="sm" className="flat-button" onClick={download} disabled={!history.length}><ArrowDownToLine size={14} />Export CSV</Button></div>{history.length ? <div className="table-scroll"><table><thead><tr><th>ROUND</th><th>YOUR MOVE</th><th>AI MOVE</th><th>RESULT</th><th>STRATEGY</th><th>PREDICTED</th></tr></thead><tbody>{[...history].reverse().map(r => <tr key={r.id}><td>{String(r.id).padStart(2, '0')}</td><td>{r.player}</td><td>{r.ai}</td><td><span className={`outcome-tag ${r.outcome}`}>{r.outcome === 'win' ? 'You win' : r.outcome === 'loss' ? 'AI wins' : 'Tie'}</span></td><td>{r.strategy}</td><td>{r.strategy === 'Random Bot' ? 'Uniform random' : r.prediction.predicted}</td></tr>)}</tbody></table></div> : <div className="log-empty"><History size={24} /><strong>No rounds. No assumptions.</strong><p>Your match history will appear here.</p></div>}</section>
+  </div>;
+}

@@ -1,0 +1,12 @@
+# PatternPlay
+- [x] Build playable duel and five opponent models with custom hands.
+- [x] Build local-history analytics and CSV export.
+- [x] Test game rules and verify desktop/mobile interactions.
+- [x] Restyle with serif display lettering and edge-anchored pose-sheet hands.
+- [x] Move model panels and strategy selector to Behavioral Analytics, remove rail/header labels, copper player accent.
+- [x] Transparent full-bleed duel stage with hands at the screen edges; remove opponent label.
+- [x] Optional music, sound effects and haptics with remembered toggles; credit the music.
+- [x] Feature 1/5: Recent pattern strip in Opponent Brain (last moves + what the strategy noticed).
+- [x] Feature 2/5: Dismissible first-time Live Match hint with a persistent How to play reopen control.
+- [x] Feature 3/5: One concise match-history takeaway with sample size and a sparse-data state.
+- [x] Feature 4/5: Optional best-of 3/5/7 format with match-winner state; free play stays default.
