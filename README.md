@@ -80,6 +80,10 @@ public/images/               Bundled game illustrations
 public/audio/                Bundled optional audio
 ```
 
+## Contributing and license
+
+PatternPlay's original source code is available under the [MIT license](LICENSE). Third-party components and bundled media retain their own terms; see [license scope and third-party notices](THIRD_PARTY_NOTICES.md). Students and developers interested in reproducible behavioral modeling, analytics, or accessibility are welcome to contribute. See the [contributing guide](CONTRIBUTING.md) for setup, tests and pull request expectations.
+
 ## Author and credits
 
 Portfolio project by Ramsuratkumar S (GitHub: ramsuratkumar-s), built with AI-assisted development.
